@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ostp.example/schemas/traverse-request.schema.json",
+  "title": "OSTP Traverse Request v0.1",
+  "type": "object",
+  "required": ["ostp_version", "user", "avatar", "destination"],
+  "properties": {
+    "ostp_version": { "type": "string", "const": "0.1" },
+    "user": {
+      "type": "object",
+      "required": ["id", "auth_token"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^ostp://.+" },
+        "auth_token": { "type": "string", "minLength": 8 },
+        "display_name": { "type": "string" }
+      }
+    },
+    "avatar": {
+      "type": "object",
+      "required": ["manifest_url", "format"],
+      "properties": {
+        "manifest_url": { "type": "string", "format": "uri" },
+        "format": { "type": "string", "enum": ["gltf-2.0", "openusd"] },
+        "poly_count": { "type": "integer", "minimum": 0 },
+        "has_custom_shaders": { "type": "boolean" }
+      }
+    },
+    "destination": {
+      "type": "object",
+      "required": ["scene"],
+      "properties": {
+        "scene": { "type": "string" },
+        "spawn_point": { "type": "string" }
+      }
+    }
+  }
+}
